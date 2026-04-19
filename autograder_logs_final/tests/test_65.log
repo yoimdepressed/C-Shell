@@ -1,0 +1,216 @@
+{
+    "testcase": {
+        "section": "B.3",
+        "description": "Tests that `log` stores commands that are duplicates but not sequential, while ignoring sequential duplicates.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "hop a",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "hop b",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "hop a",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "log",
+                "sequential_outputs": [
+                    {
+                        "text": "hop a",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "hop b",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "hop a",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "hop a",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "log",
+                "sequential_outputs": [
+                    {
+                        "text": "hop a",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "hop b",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "hop a",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-30T05:30:52.907840+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:30:52.908063+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='hop a', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:30:52.959379+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-30T05:30:52.959647+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:30:52.959859+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='hop b', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:30:53.011169+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-30T05:30:53.011575+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:30:53.011785+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='hop a', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:30:53.062903+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-30T05:30:53.063110+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:30:53.063239+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='log', sequential_outputs=[Line(text='hop a', is_re=False, negative_match=False), Line(text='hop b', is_re=False, negative_match=False), Line(text='hop a', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:30:53.115500+05:30",
+            "type": "output",
+            "details": "hop a"
+        },
+        {
+            "time": "2025-11-30T05:30:53.116697+05:30",
+            "type": "output",
+            "details": "hop b"
+        },
+        {
+            "time": "2025-11-30T05:30:53.117031+05:30",
+            "type": "output",
+            "details": "hop a"
+        },
+        {
+            "time": "2025-11-30T05:30:53.117296+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:30:53.117743+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='hop a', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:30:53.168924+05:30",
+            "type": "output",
+            "details": "No such directory!"
+        },
+        {
+            "time": "2025-11-30T05:30:53.169123+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:30:53.169265+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='log', sequential_outputs=[Line(text='hop a', is_re=False, negative_match=False), Line(text='hop b', is_re=False, negative_match=False), Line(text='hop a', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:30:53.220668+05:30",
+            "type": "output",
+            "details": "hop a"
+        },
+        {
+            "time": "2025-11-30T05:30:53.220993+05:30",
+            "type": "output",
+            "details": "hop b"
+        },
+        {
+            "time": "2025-11-30T05:30:53.221193+05:30",
+            "type": "output",
+            "details": "hop a"
+        },
+        {
+            "time": "2025-11-30T05:30:53.221374+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> hop a\nNo such directory!\r\n<osnuser@osntesting:~> hop b\nNo such directory!\r\n<osnuser@osntesting:~> hop a\nNo such directory!\r\n<osnuser@osntesting:~> log\nhop a\r\nhop b\r\nhop a\r\n<osnuser@osntesting:~> hop a\nNo such directory!\r\n<osnuser@osntesting:~> log\nhop a\r\nhop b\r\nhop a\r\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-30 05:30:52,167 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x798518270890>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_909ad787a3804f158a9b032c047ffa0b', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpjd2zf5cd:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 2997581\n    child_fd: 214\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x79851bf216c0>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 05:30:52,907 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:52.907840+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:30:52,908 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:52.908063+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='hop a', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-30 05:30:52,959 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:52.959379+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-30 05:30:52,959 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:52.959647+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:30:52,959 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:52.959859+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='hop b', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-30 05:30:53,011 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.011169+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-30 05:30:53,011 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.011575+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:30:53,011 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.011785+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='hop a', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-30 05:30:53,062 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.062903+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-30 05:30:53,063 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.063110+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:30:53,063 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.063239+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='log', sequential_outputs=[Line(text='hop a', is_re=False, negative_match=False), Line(text='hop b', is_re=False, negative_match=False), Line(text='hop a', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 05:30:53,116 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.115500+05:30\",\n        \"type\": \"output\",\n        \"details\": \"hop a\"\n    }\n2025-11-30 05:30:53,116 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.116697+05:30\",\n        \"type\": \"output\",\n        \"details\": \"hop b\"\n    }\n2025-11-30 05:30:53,117 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.117031+05:30\",\n        \"type\": \"output\",\n        \"details\": \"hop a\"\n    }\n2025-11-30 05:30:53,117 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.117296+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:30:53,117 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.117743+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='hop a', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after=None)\"\n    }\n2025-11-30 05:30:53,168 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.168924+05:30\",\n        \"type\": \"output\",\n        \"details\": \"No such directory!\"\n    }\n2025-11-30 05:30:53,169 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.169123+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:30:53,169 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.169265+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='log', sequential_outputs=[Line(text='hop a', is_re=False, negative_match=False), Line(text='hop b', is_re=False, negative_match=False), Line(text='hop a', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 05:30:53,220 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.220668+05:30\",\n        \"type\": \"output\",\n        \"details\": \"hop a\"\n    }\n2025-11-30 05:30:53,221 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.220993+05:30\",\n        \"type\": \"output\",\n        \"details\": \"hop b\"\n    }\n2025-11-30 05:30:53,221 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.221193+05:30\",\n        \"type\": \"output\",\n        \"details\": \"hop a\"\n    }\n2025-11-30 05:30:53,221 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:30:53.221374+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:30:53,729 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x798518270890>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_909ad787a3804f158a9b032c047ffa0b', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpjd2zf5cd:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 2997581\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x79851bf216c0>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 05:30:53,730 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Cleaned up temp_dir: /tmp/tmpjd2zf5cd\n"
+}

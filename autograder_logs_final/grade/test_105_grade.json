@@ -1,0 +1,14 @@
+{
+    "test_id": "test_105",
+    "section": "D.2",
+    "description": "Tests running a command with pipes in the background and checks for multiple cleanup messages.",
+    "passed": false,
+    "failure": {
+        "step_index": 1,
+        "command": "cat meow.txt",
+        "reason": "Missing required non-sequential output: '(ls\\\\s-1\\\\stest\\\\s\\\\|\\\\swc\\\\s-l\\\\s>\\\\smeow.txt|ls|wc|ls\\\\s-1\\\\stest|wc\\\\s-l\\\\s>\\\\smeow.txt) with pid \\\\d+ exited normally'",
+        "expected": null,
+        "actual": "test:\r\ntotal 20\r\n-rw-rw-r-- 1 osnuser osnuser   98 Nov 15 07:24 file4.txt\r\n-rw-rw-r-- 1 osnuser osnuser  114 Nov 15 07:24 file5.txt\r\ndrwxrwxr-x 3 osnuser osnuser 4096 Nov 15 07:24 folder1\r\ndrwxrwxr-x 2 osnuser osnuser 4096 Nov 15 07:24 folder2\r\ndrwxrwxr-x 2 osnuser osnuser 4096 Nov 15 07:24 folder3\r\nls -1 test | wc -l > meow.txt & & with pid 28 exited normally"
+    },
+    "score": 0.0
+}

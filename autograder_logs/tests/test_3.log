@@ -1,0 +1,49 @@
+{
+    "testcase": {
+        "section": "A.2",
+        "description": "Checks if the shell accepts a simple line of text as a syntactically valid command.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "hello world",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [
+                    {
+                        "text": "Invalid Syntax!",
+                        "is_re": false,
+                        "negative_match": true
+                    }
+                ],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-20T02:06:16.543461+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~> "
+        },
+        {
+            "time": "2025-11-20T02:06:16.543817+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='hello world', sequential_outputs=[], nonsequential_outputs=[Line(text='Invalid Syntax!', is_re=False, negative_match=True)], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-20T02:06:16.603688+05:30",
+            "type": "output",
+            "details": "Command not found!"
+        },
+        {
+            "time": "2025-11-20T02:06:16.603895+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<(null)@osntesting:~> hello world\nCommand not found!\r\n<(null)@osntesting:~> ",
+    "py_log": "2025-11-20 02:06:14,763 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78e41de90080>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_bd83c6ce334246b187984a941a997a06', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpb903oyt7:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 3932756\n    child_fd: 57\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f017192500>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-20 02:06:16,543 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:06:16.543461+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~> \"\n    }\n2025-11-20 02:06:16,543 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:06:16.543817+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='hello world', sequential_outputs=[], nonsequential_outputs=[Line(text='Invalid Syntax!', is_re=False, negative_match=True)], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-20 02:06:16,603 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:06:16.603688+05:30\",\n        \"type\": \"output\",\n        \"details\": \"Command not found!\"\n    }\n2025-11-20 02:06:16,603 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:06:16.603895+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~> \"\n    }\n2025-11-20 02:06:17,400 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78e41de90080>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_bd83c6ce334246b187984a941a997a06', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpb903oyt7:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<(null)@osntesting:~> '\n    match: <re.Match object; span=(0, 22), match='<(null)@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 3932756\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f017192500>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-20 02:06:17,401 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Cleaned up temp_dir: /tmp/tmpb903oyt7\n"
+}

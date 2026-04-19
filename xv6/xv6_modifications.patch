@@ -1,0 +1,789 @@
+diff --git a/Makefile b/Makefile
+index 2d5f9e4..b748e4a 100644
+--- a/Makefile
++++ b/Makefile
+@@ -60,6 +60,13 @@ OBJCOPY = $(TOOLPREFIX)objcopy
+ OBJDUMP = $(TOOLPREFIX)objdump
+ 
+ CFLAGS = -Wall -Werror -Wno-unknown-attributes -O -fno-omit-frame-pointer -ggdb -gdwarf-2
++ifeq ($(SCHEDULER), FCFS)
++  SCHED_FLAG = -DSCHEDULER_FCFS
++endif
++ifeq ($(SCHEDULER), CFS)
++  SCHED_FLAG = -DSCHEDULER_CFS
++endif
++CFLAGS += $(SCHED_FLAG)
+ CFLAGS += -MD
+ CFLAGS += -mcmodel=medany
+ CFLAGS += -ffreestanding
+@@ -142,6 +149,9 @@ UPROGS=\
+ 	$U/_logstress\
+ 	$U/_forphan\
+ 	$U/_dorphan\
++	$U/_readcount\
++	$U/_schedulertest\
++	$U/_cfs_test\
+ 
+ fs.img: mkfs/mkfs README $(UPROGS)
+ 	mkfs/mkfs fs.img README $(UPROGS)
+diff --git a/kernel/defs.h b/kernel/defs.h
+index 122d9ca..363e15f 100644
+--- a/kernel/defs.h
++++ b/kernel/defs.h
+@@ -183,3 +183,10 @@ void            virtio_disk_intr(void);
+ 
+ // number of elements in fixed-size array
+ #define NELEM(x) (sizeof(x)/sizeof((x)[0]))
++
++// Add this to the end of kernel/defs.h
++
++// Scheduler declarations
++#if defined(SCHEDULER_CFS)
++extern const int nice_to_weight[40];
++#endif
+\ No newline at end of file
+diff --git a/kernel/main.c b/kernel/main.c
+index f0d3171..88f9f96 100644
+--- a/kernel/main.c
++++ b/kernel/main.c
+@@ -29,6 +29,8 @@ main()
+     fileinit();      // file table
+     virtio_disk_init(); // emulated hard disk
+     userinit();      // first user process
++    extern struct spinlock read_count_lock;
++    initlock(&read_count_lock, "read_count");
+     __sync_synchronize();
+     started = 1;
+   } else {
+diff --git a/kernel/proc.c b/kernel/proc.c
+index 9d6cf3f..199c89c 100644
+--- a/kernel/proc.c
++++ b/kernel/proc.c
+@@ -6,6 +6,19 @@
+ #include "proc.h"
+ #include "defs.h"
+ 
++#if defined(SCHEDULER_CFS)
++const int nice_to_weight[40] = {
++ /* -20 */ 88761, 71755, 56483, 46273, 36291,
++ /* -15 */ 29154, 23254, 18705, 14949, 11916,
++ /* -10 */ 9548, 7620, 6100, 4904, 3906,
++ /* -5 */ 3121, 2501, 1991, 1586, 1277,
++ /* 0 */ 1024, 820, 655, 526, 423,
++ /* 5 */ 335, 272, 215, 172, 137,
++ /* 10 */ 110, 87, 70, 56, 45,
++ /* 15 */ 36, 29, 23, 18, 15,
++};
++#endif
++
+ struct cpu cpus[NCPU];
+ 
+ struct proc proc[NPROC];
+@@ -132,6 +145,12 @@ found:
+     return 0;
+   }
+ 
++  p->creation_time = ticks; // Use global ticks for creation time
++  p->nice = 0;              // Default nice value
++  p->vruntime = 0;          // Initial vruntime
++  p->run_time = 0;
++  p->sleep_time = 0;
++  p->runnable_time = 0;
+   // An empty user page table.
+   p->pagetable = proc_pagetable(p);
+   if(p->pagetable == 0){
+@@ -385,12 +404,24 @@ kwait(uint64 addr)
+         if(pp->state == ZOMBIE){
+           // Found one.
+           pid = pp->pid;
+-          if(addr != 0 && copyout(p->pagetable, addr, (char *)&pp->xstate,
+-                                  sizeof(pp->xstate)) < 0) {
+-            release(&pp->lock);
+-            release(&wait_lock);
+-            return -1;
++          
++          // If the user provided a valid address, copy out the pstat struct.
++          if(addr != 0) {
++            // Create a pstat struct on the stack and fill it.
++            struct pstat ps;
++            ps.pid = pp->pid;
++            ps.run_time = pp->run_time;
++            ps.sleep_time = pp->sleep_time;
++            ps.runnable_time = pp->runnable_time;
++
++            // Copy the struct to the user-space address.
++            if(copyout(p->pagetable, addr, (char *)&ps, sizeof(ps)) < 0) {
++              release(&pp->lock);
++              release(&wait_lock);
++              return -1;
++            }
+           }
++          
+           freeproc(pp);
+           release(&pp->lock);
+           release(&wait_lock);
+@@ -418,23 +449,114 @@ kwait(uint64 addr)
+ //  - swtch to start running that process.
+ //  - eventually that process transfers control
+ //    via swtch back to the scheduler.
++
++// Replace the entire scheduler() function with this one.
+ void
+ scheduler(void)
+ {
+   struct proc *p;
+   struct cpu *c = mycpu();
+-
++  
+   c->proc = 0;
+   for(;;){
+-    // The most recent process to run may have had interrupts
+-    // turned off; enable them to avoid a deadlock if all
+-    // processes are waiting. Then turn them back off
+-    // to avoid a possible race between an interrupt
+-    // and wfi.
++    // Avoid deadlock by ensuring that devices can interrupt.
+     intr_on();
+-    intr_off();
+ 
+-    int found = 0;
++#if defined(SCHEDULER_FCFS)
++    // FCFS SCHEDULER
++    struct proc *earliest_proc = 0;
++
++    // Find the runnable process with the earliest creation time
++    for(p = proc; p < &proc[NPROC]; p++) {
++      acquire(&p->lock);
++      if(p->state == RUNNABLE) {
++        if (earliest_proc == 0 || p->creation_time < earliest_proc->creation_time) {
++          if (earliest_proc)
++            release(&earliest_proc->lock);
++          earliest_proc = p;
++          continue; // Keep the lock on the new earliest_proc
++        }
++      }
++      release(&p->lock);
++    }
++
++    if(earliest_proc) {
++      earliest_proc->state = RUNNING;
++      c->proc = earliest_proc;
++      swtch(&c->context, &earliest_proc->context);
++      // Process is done running for now.
++      c->proc = 0;
++      release(&earliest_proc->lock);
++    }
++
++#elif defined(SCHEDULER_CFS)
++    // COMPLETELY FAIR SCHEDULER (CFS) - CORRECTED VERSION
++    int num_runnable = 0;
++
++    // Count the number of runnable processes first.
++    for(p = proc; p < &proc[NPROC]; p++) {
++      if(p->state == RUNNABLE) {
++        num_runnable++;
++      }
++    }
++
++    // ONLY print the log if there is at least one process to schedule.
++    // This prevents the infinite loop of printing during boot.
++    if(num_runnable > 0){
++      // printf("[Scheduler Tick]\n");
++      for(p = proc; p < &proc[NPROC]; p++) {
++        if(p->state == RUNNABLE) {
++          // CORRECTED: vruntime is a uint64, so we must use %ld
++          printf("PID: %d | vRuntime: %ld\n", p->pid, p->vruntime);
++        }
++      }
++    }
++
++    // Now, find the process with the minimum vruntime to run.
++    struct proc *min_vruntime_proc = 0;
++    for(p = proc; p < &proc[NPROC]; p++) {
++      acquire(&p->lock);
++      if(p->state == RUNNABLE) {
++        if (min_vruntime_proc == 0 || p->vruntime < min_vruntime_proc->vruntime) {
++          if (min_vruntime_proc)
++            release(&min_vruntime_proc->lock);
++          min_vruntime_proc = p;
++          continue; // Keep lock on the new minimum process
++        }
++      }
++      release(&p->lock);
++    }
++    
++    // If we found a process, run it.
++    if(min_vruntime_proc) {
++      printf("--> Scheduling PID %d (lowest vRuntime)\n\n", min_vruntime_proc->pid);
++      
++      // Calculate time slice
++      uint target_latency = 48;
++      uint min_slice = 3;
++      uint time_slice = 0;
++
++      if (num_runnable > 0) {
++        time_slice = target_latency / num_runnable;
++      }
++      
++      if (time_slice < min_slice) {
++        time_slice = min_slice;
++      }
++      
++      min_vruntime_proc->state = RUNNING;
++      c->proc = min_vruntime_proc;
++
++      swtch(&c->context, &min_vruntime_proc->context);
++
++      // Process is done running for now.
++      c->proc = 0;
++      release(&min_vruntime_proc->lock);
++    }
++ // This should be the end of the scheduler block in your file
++
++#else
++    // DEFAULT ROUND ROBIN SCHEDULER
+     for(p = proc; p < &proc[NPROC]; p++) {
+       acquire(&p->lock);
+       if(p->state == RUNNABLE) {
+@@ -448,17 +570,12 @@ scheduler(void)
+         // Process is done running for now.
+         // It should have changed its p->state before coming back.
+         c->proc = 0;
+-        found = 1;
+       }
+       release(&p->lock);
+     }
+-    if(found == 0) {
+-      // nothing to run; stop running on this core until an interrupt.
+-      asm volatile("wfi");
+-    }
++#endif
+   }
+ }
+-
+ // Switch to scheduler.  Must hold only p->lock
+ // and have changed proc->state. Saves and restores
+ // intena because intena is a property of this
+@@ -673,6 +790,18 @@ procdump(void)
+   struct proc *p;
+   char *state;
+ 
++  printf("\npid\tstate\tname\tctime\tvruntime\truntime\n"); // Add new headers
++  for(p = proc; p < &proc[NPROC]; p++){
++    if(p->state == UNUSED)
++      continue;
++    if(p->state >= 0 && p->state < NELEM(states) && states[p->state])
++      state = states[p->state];
++    else
++      state = "???";
++    // Add new fields to the printf
++    printf("%d\t%s\t%s\t%ld\t%ld\t%ld", p->pid, state, p->name, p->creation_time, p->vruntime, p->run_time);
++    printf("\n");}
++
+   printf("\n");
+   for(p = proc; p < &proc[NPROC]; p++){
+     if(p->state == UNUSED)
+diff --git a/kernel/proc.h b/kernel/proc.h
+index d021857..4604fc9 100644
+--- a/kernel/proc.h
++++ b/kernel/proc.h
+@@ -96,6 +96,14 @@ struct proc {
+   struct proc *parent;         // Parent process
+ 
+   // these are private to the process, so p->lock need not be held.
++  uint64 creation_time;     // Time process was created (for FCFS)
++  int    nice;              // Nice value for priority (for CFS)
++  uint64 vruntime;          // Virtual runtime (for CFS)
++  
++  // Fields for performance measurement
++  uint64 run_time;          // Total time spent in RUNNING state
++  uint64 sleep_time;        // Total time spent in SLEEPING state
++  uint64 runnable_time;     // Total time spent in RUNNABLE state
+   uint64 kstack;               // Virtual address of kernel stack
+   uint64 sz;                   // Size of process memory (bytes)
+   pagetable_t pagetable;       // User page table
+@@ -105,3 +113,11 @@ struct proc {
+   struct inode *cwd;           // Current directory
+   char name[16];               // Process name (debugging)
+ };
++
++// ADD this struct definition somewhere in the file
++struct pstat {
++  int pid;
++  uint64 run_time;
++  uint64 sleep_time;
++  uint64 runnable_time;
++};
+\ No newline at end of file
+diff --git a/kernel/syscall.c b/kernel/syscall.c
+index 076d965..6fa8b49 100644
+--- a/kernel/syscall.c
++++ b/kernel/syscall.c
+@@ -101,6 +101,8 @@ extern uint64 sys_unlink(void);
+ extern uint64 sys_link(void);
+ extern uint64 sys_mkdir(void);
+ extern uint64 sys_close(void);
++extern uint64 sys_getreadcount(void);
++extern uint64 sys_wait_stat(void); 
+ 
+ // An array mapping syscall numbers from syscall.h
+ // to the function that handles the system call.
+@@ -126,6 +128,8 @@ static uint64 (*syscalls[])(void) = {
+ [SYS_link]    sys_link,
+ [SYS_mkdir]   sys_mkdir,
+ [SYS_close]   sys_close,
++[SYS_getreadcount] sys_getreadcount,
++[SYS_wait_stat]   sys_wait_stat,
+ };
+ 
+ void
+diff --git a/kernel/syscall.h b/kernel/syscall.h
+index 3dd926d..9081740 100644
+--- a/kernel/syscall.h
++++ b/kernel/syscall.h
+@@ -20,3 +20,6 @@
+ #define SYS_link   19
+ #define SYS_mkdir  20
+ #define SYS_close  21
++
++#define SYS_getreadcount 22
++#define SYS_wait_stat 23   // Add this
+diff --git a/kernel/sysfile.c b/kernel/sysfile.c
+index d8234ce..21506df 100644
+--- a/kernel/sysfile.c
++++ b/kernel/sysfile.c
+@@ -16,6 +16,10 @@
+ #include "file.h"
+ #include "fcntl.h"
+ 
++struct spinlock read_count_lock;
++uint read_count = 0;
++// END OF ADDITION
++
+ // Fetch the nth word-sized system call argument as a file descriptor
+ // and return both the descriptor and the corresponding struct file.
+ static int
+@@ -65,6 +69,7 @@ sys_dup(void)
+   return fd;
+ }
+ 
++
+ uint64
+ sys_read(void)
+ {
+@@ -72,28 +77,40 @@ sys_read(void)
+   int n;
+   uint64 p;
+ 
+-  argaddr(1, &p);
+-  argint(2, &n);
+   if(argfd(0, 0, &f) < 0)
+     return -1;
+-  return fileread(f, p, n);
++  argint(2, &n);
++  argaddr(1, &p);
++
++  int bytes_read = fileread(f, p, n);
++
++  if (bytes_read > 0) {
++    acquire(&read_count_lock);
++    read_count += bytes_read; // Unsigned int handles wraparound
++    release(&read_count_lock);
++  }
++
++  return bytes_read;
+ }
+ 
++
++// Add this entire function back into kernel/sysfile.c if it's missing
+ uint64
+ sys_write(void)
+ {
+   struct file *f;
+   int n;
+   uint64 p;
+-  
+-  argaddr(1, &p);
+-  argint(2, &n);
++
+   if(argfd(0, 0, &f) < 0)
+     return -1;
++  argint(2, &n);
++  argaddr(1, &p);
+ 
+   return filewrite(f, p, n);
+ }
+ 
++
+ uint64
+ sys_close(void)
+ {
+diff --git a/kernel/sysproc.c b/kernel/sysproc.c
+index 3044d00..d75534a 100644
+--- a/kernel/sysproc.c
++++ b/kernel/sysproc.c
+@@ -6,6 +6,8 @@
+ #include "spinlock.h"
+ #include "proc.h"
+ #include "vm.h"
++extern uint read_count;
++extern struct spinlock read_count_lock;
+ 
+ uint64
+ sys_exit(void)
+@@ -105,3 +107,24 @@ sys_uptime(void)
+   release(&tickslock);
+   return xticks;
+ }
++
++uint64
++sys_getreadcount(void)
++{
++  uint r_val;
++
++  acquire(&read_count_lock);
++  r_val = read_count;
++  release(&read_count_lock);
++  
++  return r_val;
++}
++
++// Add this to kernel/sysproc.c
++uint64
++sys_wait_stat(void)
++{
++  uint64 addr;
++  argaddr(0, &addr);
++  return kwait(addr);
++}
+\ No newline at end of file
+diff --git a/kernel/trap.c b/kernel/trap.c
+index a41cd69..a8c56a0 100644
+--- a/kernel/trap.c
++++ b/kernel/trap.c
+@@ -34,6 +34,9 @@ trapinithart(void)
+ // called from, and returns to, trampoline.S
+ // return value is user satp for trampoline.S to switch to.
+ //
++// In kernel/trap.c
++// REPLACE YOUR ENTIRE usertrap FUNCTION WITH THIS
++
+ uint64
+ usertrap(void)
+ {
+@@ -42,58 +45,64 @@ usertrap(void)
+   if((r_sstatus() & SSTATUS_SPP) != 0)
+     panic("usertrap: not from user mode");
+ 
+-  // send interrupts and exceptions to kerneltrap(),
+-  // since we're now in the kernel.
+-  w_stvec((uint64)kernelvec);  //DOC: kernelvec
++  w_stvec((uint64)kernelvec);
+ 
+   struct proc *p = myproc();
+   
+-  // save user program counter.
+   p->trapframe->epc = r_sepc();
+   
+   if(r_scause() == 8){
+     // system call
+-
+     if(killed(p))
+       kexit(-1);
+-
+-    // sepc points to the ecall instruction,
+-    // but we want to return to the next instruction.
+     p->trapframe->epc += 4;
+-
+-    // an interrupt will change sepc, scause, and sstatus,
+-    // so enable only now that we're done with those registers.
+     intr_on();
+-
+     syscall();
+   } else if((which_dev = devintr()) != 0){
+-    // ok
++    // A device interrupt occurred. Handle the timer interrupt here directly.
++    if(which_dev == 2){
++      // This is the timer interrupt.
++      if(p->state == RUNNING) {
++        // This debug print should now work.
++        // You can remove it after you confirm it prints.
++        // printf("DEBUG TRAP: Tick for PID %d, vruntime was %ld\n", p->pid, p->vruntime);
++        
++        p->run_time++;
++        
++        #if defined(SCHEDULER_CFS)
++          // Update vruntime for CFS
++          int weight = nice_to_weight[p->nice + 20];
++          p->vruntime += 1024 / weight;
++        #endif
++      }
++      // Give up the CPU.
++      #if !defined(SCHEDULER_FCFS)
++      yield();
++      #endif
++    }
++    // Other device interrupts (e.g., disk) will fall through here.
+   } else if((r_scause() == 15 || r_scause() == 13) &&
+             vmfault(p->pagetable, r_stval(), (r_scause() == 13)? 1 : 0) != 0) {
+     // page fault on lazily-allocated page
+   } else {
+     printf("usertrap(): unexpected scause 0x%lx pid=%d\n", r_scause(), p->pid);
+-    printf("            sepc=0x%lx stval=0x%lx\n", r_sepc(), r_stval());
++    // CORRECTED LINE
++printf("            sepc=0x%lx stval=0x%lx\n", r_sepc(), r_stval());
+     setkilled(p);
+   }
+ 
+   if(killed(p))
+     kexit(-1);
+ 
+-  // give up the CPU if this is a timer interrupt.
+-  if(which_dev == 2)
+-    yield();
++  // NOTE: The old "if(which_dev == 2)" block that was here has been moved up
++  // into the main if-else chain. This is the critical fix.
+ 
+   prepare_return();
+ 
+-  // the user page table to switch to, for trampoline.S
+   uint64 satp = MAKE_SATP(p->pagetable);
+ 
+-  // return to trampoline.S; satp value in a0.
+   return satp;
+ }
+-
+-//
+ // set up trapframe and control registers for a return to user space
+ //
+ void
+diff --git a/user/cfs_test.c b/user/cfs_test.c
+new file mode 100644
+index 0000000..83ca171
+--- /dev/null
++++ b/user/cfs_test.c
+@@ -0,0 +1,35 @@
++#include "kernel/types.h"
++#include "user/user.h"
++
++// A simple function to keep the CPU busy
++void spin_loop(int id) {
++  printf("Process %d started spinning.\n", id);
++  while (1) {
++    // This infinite loop consumes CPU cycles
++  }
++}
++
++int main(int argc, char *argv[]) {
++  int num_children = 3; // Let's create 3 CPU-hungry children
++
++  printf("Starting CFS test with %d children...\n", num_children);
++
++  for (int i = 0; i < num_children; i++) {
++    int pid = fork();
++    if (pid == 0) {
++      // This is the child process
++      spin_loop(getpid());
++      exit(0); // This line will never be reached
++    }
++  }
++
++  // The parent process waits for a moment and then prints procdump instructions
++  printf("Parent process is waiting. Press Ctrl+P to see scheduler status.\n");
++  
++  // The parent can just wait for its children
++  for (int i = 0; i < num_children; i++) {
++    wait(0);
++  }
++
++  exit(0);
++}
+\ No newline at end of file
+diff --git a/user/readcount.c b/user/readcount.c
+new file mode 100644
+index 0000000..07f7c43
+--- /dev/null
++++ b/user/readcount.c
+@@ -0,0 +1,44 @@
++#include "kernel/types.h"
++#include "kernel/stat.h"
++#include "user/user.h"
++#include "kernel/fcntl.h"
++
++int
++main(int argc, char *argv[])
++{
++    int initial_count, final_count, fd;
++    char buf[100];
++
++    // 1. Get initial read count
++    initial_count = getreadcount();
++    printf("Initial read count: %d\n", initial_count);
++
++    // 2. Read 100 bytes from a file. We'll use the README file.
++    fd = open("README", O_RDONLY);
++    if(fd < 0){
++        printf("readcount: failed to open README\n");
++        exit(1);
++    }
++
++    int bytes_read = read(fd, buf, sizeof(buf));
++    if(bytes_read < 0){
++        printf("readcount: read failed\n");
++        exit(1);
++    }
++    close(fd);
++
++    // 3. Get final read count and verify
++    final_count = getreadcount();
++    printf("Final read count: %d\n", final_count);
++
++    printf("Bytes read during test: %d\n", bytes_read);
++    printf("Difference in getreadcount(): %d\n", final_count - initial_count);
++
++    if (final_count - initial_count == bytes_read) {
++        printf("Test PASSED!\n");
++    } else {
++        printf("Test FAILED!\n");
++    }
++
++    exit(0);
++}
+\ No newline at end of file
+diff --git a/user/sample.txt b/user/sample.txt
+new file mode 100644
+index 0000000..41b4620
+--- /dev/null
++++ b/user/sample.txt
+@@ -0,0 +1,49 @@
++#include "kernel/types.h"
++#include "user/user.h"
++#include "kernel/stat.h"
++#include "kernel/fcntl.h"
++#include <stdarg.h>
++
++// Atomic print function
++void atomic_printf(char *fmt, ...) {
++    char buf[256];
++    va_list ap;
++    va_start(ap, fmt);
++    vsprintf(buf, fmt, ap);
++    va_end(ap);
++    write(1, buf, strlen(buf));   // single write call
++}
++
++void work(int id, int iterations) {
++    atomic_printf("Process %d: starting work\n", id);
++    for (volatile int i = 0; i < iterations; i++) {
++        // CPU-intensive work (no printing here!)
++    }
++    atomic_printf("Process %d: completed\n", id);
++}
++
++int main() {
++    atomic_printf("=== FCFS Test ===\n");
++
++    for (int i = 0; i < 3; i++) {
++        if (fork() == 0) {
++            int pid = getpid();
++            atomic_printf("Child %d created (order %d)\n", pid, i + 1);
++            work(pid, 20000000 * (i + 1));
++            exit(0);
++        }
++    }
++
++    // parent does its own work
++    work(getpid(), 30000000);
++
++    // wait for children
++    for (int i = 0; i < 3; i++) {
++        wait(0);
++    }
++
++    atomic_printf("=== FCFS Test Completed ===\n");
++    atomic_printf("Expected: Processes complete in creation order\n");
++
++    exit(0);
++}
+\ No newline at end of file
+diff --git a/user/schedulertest.c b/user/schedulertest.c
+new file mode 100644
+index 0000000..0167144
+--- /dev/null
++++ b/user/schedulertest.c
+@@ -0,0 +1,34 @@
++#include "kernel/types.h"
++#include "kernel/stat.h"
++#include "user/user.h"
++// #include "kernel/proc.h" // For pstat struct
++
++
++
++void work(int id, int iterations) {
++    for(volatile int i = 0; i < iterations; i++) {
++        if(i % 1000000 == 0) {
++            fprintf(1, "Process %d: iteration %d\n", id, i/1000000);
++        }
++    }
++    fprintf(1, "Process %d completed\n", id);
++}
++
++int main() {
++    fprintf(1, "=== FCFS Test ===\n");
++    
++    // Create processes
++    for(int i = 0; i < 3; i++) {
++        if(fork() == 0) {
++            fprintf(1, "Process %d started\n", getpid());
++            work(getpid(), 20000000);
++            exit(0);
++        }
++    }
++    
++    work(getpid(), 30000000);
++    
++    for(int i = 0; i < 3; i++) wait(0);
++    fprintf(1, "FCFS test completed\n");
++    exit(0);
++}
+\ No newline at end of file
+diff --git a/user/user.h b/user/user.h
+index ac84de9..172956a 100644
+--- a/user/user.h
++++ b/user/user.h
+@@ -1,6 +1,15 @@
+ #define SBRK_ERROR ((char *)-1)
+ 
+ struct stat;
++struct rtcdate;
++// ADD THE PSTAT DEFINITION HERE
++struct pstat {
++  int pid;
++  uint64 run_time;
++  uint64 sleep_time;
++  uint64 runnable_time;
++};
++// END OF AD
+ 
+ // system calls
+ int fork(void);
+@@ -24,6 +33,9 @@ int getpid(void);
+ char* sys_sbrk(int,int);
+ int pause(int);
+ int uptime(void);
++int getreadcount(void);
++// int wait(uint64);
++int wait_stat(struct pstat*);
+ 
+ // ulib.c
+ int stat(const char*, struct stat*);
+diff --git a/user/usys.pl b/user/usys.pl
+index c5d4c3a..051c45d 100755
+--- a/user/usys.pl
++++ b/user/usys.pl
+@@ -42,3 +42,5 @@ entry("getpid");
+ entry("sbrk");
+ entry("pause");
+ entry("uptime");
++entry("getreadcount");
++entry("wait_stat");

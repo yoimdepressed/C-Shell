@@ -1,0 +1,120 @@
+{
+    "testcase": {
+        "section": "E.4",
+        "description": "Tests that 'fg' without a job number brings the most recently created job to the foreground.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "sleep 4 &",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [
+                    {
+                        "text": "\\\\[1\\\\] \\\\d+",
+                        "is_re": true,
+                        "negative_match": false
+                    }
+                ],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "sleep 1 &",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [
+                    {
+                        "text": "\\\\[2\\\\] \\\\d+",
+                        "is_re": true,
+                        "negative_match": false
+                    }
+                ],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "fg",
+                "sequential_outputs": [
+                    {
+                        "text": "sleep 1",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 3.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-30T15:12:47.172661+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:12:47.173043+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 4 &', sequential_outputs=[], nonsequential_outputs=[Line(text='\\\\\\\\[1\\\\\\\\] \\\\\\\\d+', is_re=True, negative_match=False)], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:12:47.224113+05:30",
+            "type": "output",
+            "details": "[1] 28"
+        },
+        {
+            "time": "2025-11-30T15:12:47.224283+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:12:47.224376+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 1 &', sequential_outputs=[], nonsequential_outputs=[Line(text='\\\\\\\\[2\\\\\\\\] \\\\\\\\d+', is_re=True, negative_match=False)], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:12:47.276111+05:30",
+            "type": "output",
+            "details": "[2] 30"
+        },
+        {
+            "time": "2025-11-30T15:12:47.276560+05:30",
+            "type": "output",
+            "details": "sleep 4 & & with pid 28 exited normally"
+        },
+        {
+            "time": "2025-11-30T15:12:47.276799+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:12:47.277014+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='fg', sequential_outputs=[Line(text='sleep 1', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:12:47.328687+05:30",
+            "type": "output",
+            "details": "Invalid syntax!"
+        },
+        {
+            "time": "2025-11-30T15:12:47.329065+05:30",
+            "type": "output",
+            "details": "sleep 1 & & with pid 30 exited normally"
+        },
+        {
+            "time": "2025-11-30T15:12:47.329283+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> sleep 4 &\n[1] 28\r\n<osnuser@osntesting:~> sleep 1 &\n[2] 30\r\nsleep 4 & & with pid 28 exited normally\r\n<osnuser@osntesting:~> fg\nInvalid syntax!\r\nsleep 1 & & with pid 30 exited normally\r\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-30 15:12:46,651 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x70b0542c0560>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_65e09d7c670443ff91d06a9493c7bac3', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp6dvhq5mt:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1134381\n    child_fd: 143\n    closed: False\n    timeout: 3.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x70b0543174c0>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 15:12:47,172 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.172661+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:12:47,173 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.173043+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 4 &', sequential_outputs=[], nonsequential_outputs=[Line(text='\\\\\\\\\\\\\\\\[1\\\\\\\\\\\\\\\\] \\\\\\\\\\\\\\\\d+', is_re=True, negative_match=False)], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:12:47,224 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.224113+05:30\",\n        \"type\": \"output\",\n        \"details\": \"[1] 28\"\n    }\n2025-11-30 15:12:47,224 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.224283+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:12:47,224 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.224376+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='sleep 1 &', sequential_outputs=[], nonsequential_outputs=[Line(text='\\\\\\\\\\\\\\\\[2\\\\\\\\\\\\\\\\] \\\\\\\\\\\\\\\\d+', is_re=True, negative_match=False)], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:12:47,276 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.276111+05:30\",\n        \"type\": \"output\",\n        \"details\": \"[2] 30\"\n    }\n2025-11-30 15:12:47,276 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.276560+05:30\",\n        \"type\": \"output\",\n        \"details\": \"sleep 4 & & with pid 28 exited normally\"\n    }\n2025-11-30 15:12:47,276 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.276799+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:12:47,277 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.277014+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='fg', sequential_outputs=[Line(text='sleep 1', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:12:47,328 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.328687+05:30\",\n        \"type\": \"output\",\n        \"details\": \"Invalid syntax!\"\n    }\n2025-11-30 15:12:47,329 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.329065+05:30\",\n        \"type\": \"output\",\n        \"details\": \"sleep 1 & & with pid 30 exited normally\"\n    }\n2025-11-30 15:12:47,329 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:47.329283+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:12:47,635 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x70b0542c0560>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_65e09d7c670443ff91d06a9493c7bac3', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp6dvhq5mt:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: 129\n    flag_eof: False\n    pid: 1134381\n    child_fd: -1\n    closed: True\n    timeout: 3.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x70b0543174c0>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 15:12:47,636 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - INFO - Cleaned up temp_dir: /tmp/tmp6dvhq5mt\n"
+}

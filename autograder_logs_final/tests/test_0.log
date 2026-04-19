@@ -1,0 +1,19 @@
+{
+    "testcase": {
+        "section": "A.1",
+        "description": "Checks if the shell displays the correct initial prompt. The home directory is /app, so the prompt should display ~.",
+        "cmds": [],
+        "timeout": 2.0,
+        "strict_prompt": true,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-30T05:29:18.428159+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-30 05:29:17,458 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x7984fac88f80>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_c2645e19dc5740eab3e2c9a636b19479', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp0fm7uz8m:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 2918793\n    child_fd: 38\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x798518665840>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 05:29:18,428 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:29:18.428159+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:29:18,934 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x7984fac88f80>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_c2645e19dc5740eab3e2c9a636b19479', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp0fm7uz8m:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 2918793\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x798518665840>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 05:29:18,934 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Cleaned up temp_dir: /tmp/tmp0fm7uz8m\n"
+}

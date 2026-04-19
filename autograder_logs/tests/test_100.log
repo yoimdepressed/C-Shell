@@ -1,0 +1,89 @@
+{
+    "testcase": {
+        "section": "D.1",
+        "description": "Tests a long sequence of simple commands to ensure they are all executed in the correct order.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "echo 1 ; echo 2 ; echo 3 ; echo 4 ; echo 5",
+                "sequential_outputs": [
+                    {
+                        "text": "1",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "2",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "3",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "4",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "5",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-20T02:17:14.638651+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~> "
+        },
+        {
+            "time": "2025-11-20T02:17:14.638856+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='echo 1 ; echo 2 ; echo 3 ; echo 4 ; echo 5', sequential_outputs=[Line(text='1', is_re=False, negative_match=False), Line(text='2', is_re=False, negative_match=False), Line(text='3', is_re=False, negative_match=False), Line(text='4', is_re=False, negative_match=False), Line(text='5', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-20T02:17:14.702693+05:30",
+            "type": "output",
+            "details": "1"
+        },
+        {
+            "time": "2025-11-20T02:17:14.702822+05:30",
+            "type": "output",
+            "details": "2"
+        },
+        {
+            "time": "2025-11-20T02:17:14.708152+05:30",
+            "type": "output",
+            "details": "3"
+        },
+        {
+            "time": "2025-11-20T02:17:14.709829+05:30",
+            "type": "output",
+            "details": "4"
+        },
+        {
+            "time": "2025-11-20T02:17:14.709911+05:30",
+            "type": "output",
+            "details": "5"
+        },
+        {
+            "time": "2025-11-20T02:17:14.709963+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<(null)@osntesting:~> echo 1 ; echo 2 ; echo 3 ; echo 4 ; echo 5\n1\r\n2\r\n3\r\n4\r\n5\r\n<(null)@osntesting:~> ",
+    "py_log": "2025-11-20 02:17:14,625 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78e352360530>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_1dcab7d6beee40efafb2f9e43c977bcb', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp9uutt809:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 703507\n    child_fd: 72\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f017193b80>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-20 02:17:14,638 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:17:14.638651+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~> \"\n    }\n2025-11-20 02:17:14,638 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:17:14.638856+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='echo 1 ; echo 2 ; echo 3 ; echo 4 ; echo 5', sequential_outputs=[Line(text='1', is_re=False, negative_match=False), Line(text='2', is_re=False, negative_match=False), Line(text='3', is_re=False, negative_match=False), Line(text='4', is_re=False, negative_match=False), Line(text='5', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-20 02:17:14,702 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:17:14.702693+05:30\",\n        \"type\": \"output\",\n        \"details\": \"1\"\n    }\n2025-11-20 02:17:14,702 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:17:14.702822+05:30\",\n        \"type\": \"output\",\n        \"details\": \"2\"\n    }\n2025-11-20 02:17:14,708 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:17:14.708152+05:30\",\n        \"type\": \"output\",\n        \"details\": \"3\"\n    }\n2025-11-20 02:17:14,709 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:17:14.709829+05:30\",\n        \"type\": \"output\",\n        \"details\": \"4\"\n    }\n2025-11-20 02:17:14,709 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:17:14.709911+05:30\",\n        \"type\": \"output\",\n        \"details\": \"5\"\n    }\n2025-11-20 02:17:14,709 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:17:14.709963+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~> \"\n    }\n2025-11-20 02:17:15,253 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78e352360530>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_1dcab7d6beee40efafb2f9e43c977bcb', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp9uutt809:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<(null)@osntesting:~> '\n    match: <re.Match object; span=(0, 22), match='<(null)@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 703507\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f017193b80>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-20 02:17:15,253 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Cleaned up temp_dir: /tmp/tmp9uutt809\n"
+}

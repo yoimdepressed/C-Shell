@@ -1,0 +1,203 @@
+{
+    "testcase": {
+        "section": "B.2",
+        "description": "Tests `reveal` using special path arguments like '.', '..', and '~' to list contents of the current, parent, and home directories.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "cmd": "hop test/folder1",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": "~/test/folder1"
+            },
+            {
+                "expect_exit": false,
+                "cmd": "reveal -l .",
+                "sequential_outputs": [
+                    {
+                        "text": "file1.txt",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "folder4",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "reveal -l ..",
+                "sequential_outputs": [
+                    {
+                        "text": "file4.txt",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "file5.txt",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "folder1",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "folder2",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "folder3",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "cmd": "hop /app",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": true,
+                "cwd_after": "~"
+            },
+            {
+                "expect_exit": false,
+                "cmd": "reveal -l ~",
+                "sequential_outputs": [
+                    {
+                        "text": "shell.out",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "test",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": true
+    },
+    "events": [
+        {
+            "time": "2025-11-20T02:12:07.872722+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~> "
+        },
+        {
+            "time": "2025-11-20T02:12:07.872956+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='hop test/folder1', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after='~/test/folder1')"
+        },
+        {
+            "time": "2025-11-20T02:12:07.931324+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-20T02:12:07.931479+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='reveal -l .', sequential_outputs=[Line(text='file1.txt', is_re=False, negative_match=False), Line(text='folder4', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-20T02:12:07.993083+05:30",
+            "type": "output",
+            "details": "file1.txt"
+        },
+        {
+            "time": "2025-11-20T02:12:07.993198+05:30",
+            "type": "output",
+            "details": "folder4"
+        },
+        {
+            "time": "2025-11-20T02:12:07.993268+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-20T02:12:07.993369+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='reveal -l ..', sequential_outputs=[Line(text='file4.txt', is_re=False, negative_match=False), Line(text='file5.txt', is_re=False, negative_match=False), Line(text='folder1', is_re=False, negative_match=False), Line(text='folder2', is_re=False, negative_match=False), Line(text='folder3', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-20T02:12:08.046872+05:30",
+            "type": "output",
+            "details": "file4.txt"
+        },
+        {
+            "time": "2025-11-20T02:12:08.047014+05:30",
+            "type": "output",
+            "details": "file5.txt"
+        },
+        {
+            "time": "2025-11-20T02:12:08.047079+05:30",
+            "type": "output",
+            "details": "folder1"
+        },
+        {
+            "time": "2025-11-20T02:12:08.047130+05:30",
+            "type": "output",
+            "details": "folder2"
+        },
+        {
+            "time": "2025-11-20T02:12:08.047177+05:30",
+            "type": "output",
+            "details": "folder3"
+        },
+        {
+            "time": "2025-11-20T02:12:08.047232+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~/test/folder1> "
+        },
+        {
+            "time": "2025-11-20T02:12:08.047311+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='hop /app', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after='~')"
+        },
+        {
+            "time": "2025-11-20T02:12:08.103197+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~> "
+        },
+        {
+            "time": "2025-11-20T02:12:08.103331+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, cmd='reveal -l ~', sequential_outputs=[Line(text='shell.out', is_re=False, negative_match=False), Line(text='test', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-20T02:12:08.163328+05:30",
+            "type": "output",
+            "details": "shell.out"
+        },
+        {
+            "time": "2025-11-20T02:12:08.163458+05:30",
+            "type": "output",
+            "details": "test"
+        },
+        {
+            "time": "2025-11-20T02:12:08.163516+05:30",
+            "type": "output",
+            "details": "<(null)@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<(null)@osntesting:~> hop test/folder1\n<(null)@osntesting:~/test/folder1> reveal -l .\nfile1.txt\r\nfolder4\r\n<(null)@osntesting:~/test/folder1> reveal -l ..\nfile4.txt\r\nfile5.txt\r\nfolder1\r\nfolder2\r\nfolder3\r\n<(null)@osntesting:~/test/folder1> hop /app\n<(null)@osntesting:~> reveal -l ~\nshell.out\r\ntest\r\n<(null)@osntesting:~> ",
+    "py_log": "2025-11-20 02:12:05,130 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x78e3b64aede0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_c31d62574bc048d6b09d5249c9b333cf', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpixcd94c8:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 2397049\n    child_fd: 107\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f017191900>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-20 02:12:07,872 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:07.872722+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~> \"\n    }\n2025-11-20 02:12:07,872 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:07.872956+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='hop test/folder1', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after='~/test/folder1')\"\n    }\n2025-11-20 02:12:07,931 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:07.931324+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~/test/folder1> \"\n    }\n2025-11-20 02:12:07,931 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:07.931479+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='reveal -l .', sequential_outputs=[Line(text='file1.txt', is_re=False, negative_match=False), Line(text='folder4', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-20 02:12:07,993 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:07.993083+05:30\",\n        \"type\": \"output\",\n        \"details\": \"file1.txt\"\n    }\n2025-11-20 02:12:07,993 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:07.993198+05:30\",\n        \"type\": \"output\",\n        \"details\": \"folder4\"\n    }\n2025-11-20 02:12:07,993 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:07.993268+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~/test/folder1> \"\n    }\n2025-11-20 02:12:07,993 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:07.993369+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='reveal -l ..', sequential_outputs=[Line(text='file4.txt', is_re=False, negative_match=False), Line(text='file5.txt', is_re=False, negative_match=False), Line(text='folder1', is_re=False, negative_match=False), Line(text='folder2', is_re=False, negative_match=False), Line(text='folder3', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-20 02:12:08,046 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.046872+05:30\",\n        \"type\": \"output\",\n        \"details\": \"file4.txt\"\n    }\n2025-11-20 02:12:08,047 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.047014+05:30\",\n        \"type\": \"output\",\n        \"details\": \"file5.txt\"\n    }\n2025-11-20 02:12:08,047 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.047079+05:30\",\n        \"type\": \"output\",\n        \"details\": \"folder1\"\n    }\n2025-11-20 02:12:08,047 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.047130+05:30\",\n        \"type\": \"output\",\n        \"details\": \"folder2\"\n    }\n2025-11-20 02:12:08,047 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.047177+05:30\",\n        \"type\": \"output\",\n        \"details\": \"folder3\"\n    }\n2025-11-20 02:12:08,047 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.047232+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~/test/folder1> \"\n    }\n2025-11-20 02:12:08,047 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.047311+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='hop /app', sequential_outputs=[], nonsequential_outputs=[], ignore_output=True, cwd_after='~')\"\n    }\n2025-11-20 02:12:08,103 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.103197+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~> \"\n    }\n2025-11-20 02:12:08,103 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.103331+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, cmd='reveal -l ~', sequential_outputs=[Line(text='shell.out', is_re=False, negative_match=False), Line(text='test', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-20 02:12:08,163 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.163328+05:30\",\n        \"type\": \"output\",\n        \"details\": \"shell.out\"\n    }\n2025-11-20 02:12:08,163 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.163458+05:30\",\n        \"type\": \"output\",\n        \"details\": \"test\"\n    }\n2025-11-20 02:12:08,163 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-20T02:12:08.163516+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<(null)@osntesting:~> \"\n    }\n2025-11-20 02:12:09,066 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x78e3b64aede0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_c31d62574bc048d6b09d5249c9b333cf', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmpixcd94c8:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<(null)@osntesting:~> '\n    match: <re.Match object; span=(0, 22), match='<(null)@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 2397049\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x78f017191900>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-20 02:12:09,067 - tester.70e50040-2a25-48c0-86f6-1f16247fed77 - INFO - Cleaned up temp_dir: /tmp/tmpixcd94c8\n"
+}

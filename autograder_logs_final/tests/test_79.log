@@ -1,0 +1,98 @@
+{
+    "testcase": {
+        "section": "C.3",
+        "description": "Tests that '>>' appends to a file rather than overwriting it.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "echo first line > test/file4.txt",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "echo appended line >> test/file4.txt",
+                "sequential_outputs": [],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "cat test/file4.txt",
+                "sequential_outputs": [
+                    {
+                        "text": "first line",
+                        "is_re": false,
+                        "negative_match": false
+                    },
+                    {
+                        "text": "appended line",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": true
+    },
+    "events": [
+        {
+            "time": "2025-11-30T05:31:12.569068+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:31:12.569713+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='echo first line > test/file4.txt', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:31:12.623786+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:31:12.624391+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='echo appended line >> test/file4.txt', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:31:12.678280+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T05:31:12.678783+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='cat test/file4.txt', sequential_outputs=[Line(text='first line', is_re=False, negative_match=False), Line(text='appended line', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T05:31:12.731535+05:30",
+            "type": "output",
+            "details": "first line"
+        },
+        {
+            "time": "2025-11-30T05:31:12.731796+05:30",
+            "type": "output",
+            "details": "appended line"
+        },
+        {
+            "time": "2025-11-30T05:31:12.731879+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> echo first line > test/file4.txt\n<osnuser@osntesting:~> echo appended line >> test/file4.txt\n<osnuser@osntesting:~> cat test/file4.txt\nfirst line\r\nappended line\r\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-30 05:31:12,113 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x7984fa7fa930>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_cf8dd249028f46fe90a9b69f76ddb0d0', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp8la6554j:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 3013016\n    child_fd: 206\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x798518667dc0>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 05:31:12,569 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.569068+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:31:12,569 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.569713+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='echo first line > test/file4.txt', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 05:31:12,624 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.623786+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:31:12,624 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.624391+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='echo appended line >> test/file4.txt', sequential_outputs=[], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 05:31:12,678 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.678280+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:31:12,678 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.678783+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='cat test/file4.txt', sequential_outputs=[Line(text='first line', is_re=False, negative_match=False), Line(text='appended line', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 05:31:12,731 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.731535+05:30\",\n        \"type\": \"output\",\n        \"details\": \"first line\"\n    }\n2025-11-30 05:31:12,731 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.731796+05:30\",\n        \"type\": \"output\",\n        \"details\": \"appended line\"\n    }\n2025-11-30 05:31:12,731 - tester.fd92c893-643a-4701-af83-7ee588b14652 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T05:31:12.731879+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 05:31:13,038 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x7984fa7fa930>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_cf8dd249028f46fe90a9b69f76ddb0d0', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp8la6554j:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: 129\n    flag_eof: False\n    pid: 3013016\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x798518667dc0>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 05:31:13,038 - tester.fd92c893-643a-4701-af83-7ee588b14652 - INFO - Cleaned up temp_dir: /tmp/tmp8la6554j\n"
+}

@@ -1,0 +1,80 @@
+{
+    "testcase": {
+        "section": "E.2",
+        "description": "Tests ping command with missing arguments.",
+        "cmds": [
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "ping",
+                "sequential_outputs": [
+                    {
+                        "text": "Invalid syntax!",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            },
+            {
+                "expect_exit": false,
+                "skip_prompt_check": false,
+                "cmd": "ping 12345",
+                "sequential_outputs": [
+                    {
+                        "text": "Invalid syntax!",
+                        "is_re": false,
+                        "negative_match": false
+                    }
+                ],
+                "nonsequential_outputs": [],
+                "ignore_output": false,
+                "cwd_after": null
+            }
+        ],
+        "timeout": 2.0,
+        "strict_prompt": false,
+        "requires_test_folder": false
+    },
+    "events": [
+        {
+            "time": "2025-11-30T15:12:37.303537+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:12:37.303859+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='ping', sequential_outputs=[Line(text='Invalid syntax!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:12:37.355323+05:30",
+            "type": "output",
+            "details": "Invalid syntax!"
+        },
+        {
+            "time": "2025-11-30T15:12:37.355948+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        },
+        {
+            "time": "2025-11-30T15:12:37.356361+05:30",
+            "type": "input",
+            "details": "GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='ping 12345', sequential_outputs=[Line(text='Invalid syntax!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)"
+        },
+        {
+            "time": "2025-11-30T15:12:37.408589+05:30",
+            "type": "output",
+            "details": "Invalid syntax!"
+        },
+        {
+            "time": "2025-11-30T15:12:37.409080+05:30",
+            "type": "output",
+            "details": "<osnuser@osntesting:~> "
+        }
+    ],
+    "raw_log": "##### START RAW OUTPUT #####\n<osnuser@osntesting:~> ping\nInvalid syntax!\r\n<osnuser@osntesting:~> ping 12345\nInvalid syntax!\r\n<osnuser@osntesting:~> ",
+    "py_log": "2025-11-30 15:12:36,129 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - INFO - Spawned child:\n    <pexpect.pty_spawn.spawn object at 0x70b0542d7da0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_ebe5208c052c4e6db271501f79dd6431', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp6gkrjcs0:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: None\n    match: None\n    match_index: None\n    exitstatus: None\n    flag_eof: False\n    pid: 1126373\n    child_fd: 116\n    closed: False\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x70b054554100>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 15:12:37,303 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:37.303537+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:12:37,303 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:37.303859+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='ping', sequential_outputs=[Line(text='Invalid syntax!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:12:37,355 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:37.355323+05:30\",\n        \"type\": \"output\",\n        \"details\": \"Invalid syntax!\"\n    }\n2025-11-30 15:12:37,356 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:37.355948+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:12:37,356 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:37.356361+05:30\",\n        \"type\": \"input\",\n        \"details\": \"GenericCmd(expect_exit=False, skip_prompt_check=False, cmd='ping 12345', sequential_outputs=[Line(text='Invalid syntax!', is_re=False, negative_match=False)], nonsequential_outputs=[], ignore_output=False, cwd_after=None)\"\n    }\n2025-11-30 15:12:37,408 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:37.408589+05:30\",\n        \"type\": \"output\",\n        \"details\": \"Invalid syntax!\"\n    }\n2025-11-30 15:12:37,409 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - DEBUG - Received event:\n    {\n        \"time\": \"2025-11-30T15:12:37.409080+05:30\",\n        \"type\": \"output\",\n        \"details\": \"<osnuser@osntesting:~> \"\n    }\n2025-11-30 15:12:37,919 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - INFO - Finished running testcase. Child info at exit:\n    <pexpect.pty_spawn.spawn object at 0x70b0542d7da0>\n    command: /usr/bin/docker\n    args: [b'/usr/bin/docker', b'run', b'--name', b'tester_ebe5208c052c4e6db271501f79dd6431', b'-i', b'-t', b'--rm', b'--init', b'-h', b'osntesting', b'-v', b'/tmp/tmp6gkrjcs0:/app', b'-w', b'/app', b'shell_tester:latest', b'/app/shell.out']\n    buffer (last 100 chars): ''\n    before (last 100 chars): ''\n    after: '<osnuser@osntesting:~> '\n    match: <re.Match object; span=(0, 23), match='<osnuser@osntesting:~> '>\n    match_index: 0\n    exitstatus: None\n    flag_eof: False\n    pid: 1126373\n    child_fd: -1\n    closed: True\n    timeout: 2.0\n    delimiter: <class 'pexpect.exceptions.EOF'>\n    logfile: <tester.FlexibleIO object at 0x70b054554100>\n    logfile_read: None\n    logfile_send: None\n    maxread: 2000\n    ignorecase: False\n    searchwindowsize: None\n    delaybeforesend: 0.05\n    delayafterclose: 0.1\n    delayafterterminate: 0.1\n2025-11-30 15:12:37,920 - tester.276748d8-cdf6-4144-ab84-960a8db43ff3 - INFO - Cleaned up temp_dir: /tmp/tmp6gkrjcs0\n"
+}

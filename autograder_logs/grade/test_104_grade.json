@@ -1,0 +1,14 @@
+{
+    "test_id": "test_104",
+    "section": "D.2",
+    "description": "Tests the '& ;' operator sequence to ensure one command is backgrounded and the next is run in the foreground.",
+    "passed": false,
+    "failure": {
+        "step_index": -1,
+        "command": "Global Execution",
+        "reason": "Test runner encountered an error (see raw logs).",
+        "expected": null,
+        "actual": null
+    },
+    "score": 0.0
+}

@@ -1,0 +1,12 @@
+rm -f src/*.o shell.out
+gcc -Wall -Iinclude -g -c src/A.c -o src/A.o
+src/A.c: In function 'handle_eof':
+src/A.c:80:3: warning: implicit declaration of function 'usleep'; did you mean 'sleep'? [-Wimplicit-function-declaration]
+   80 |   usleep(10000);
+      |   ^~~~~~
+      |   sleep
+gcc -Wall -Iinclude -g -c src/B.c -o src/B.o
+gcc -Wall -Iinclude -g -c src/C.c -o src/C.o
+gcc -Wall -Iinclude -g -c src/D.c -o src/D.o
+gcc -Wall -Iinclude -g -c src/E.c -o src/E.o
+gcc -Wall -Iinclude -g -o shell.out src/A.o src/B.o src/C.o src/D.o src/E.o

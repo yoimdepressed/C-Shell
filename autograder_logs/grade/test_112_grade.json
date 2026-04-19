@@ -1,0 +1,14 @@
+{
+    "test_id": "test_112",
+    "section": "E.1",
+    "description": "Checks if activities correctly lists a stopped process after sending SIGTSTP (Ctrl+Z).",
+    "passed": false,
+    "failure": {
+        "step_index": 2,
+        "command": "activities",
+        "reason": "Missing required non-sequential output: '\\\\[\\\\d+\\\\] Stopped sleep'",
+        "expected": null,
+        "actual": ""
+    },
+    "score": 0.0
+}
